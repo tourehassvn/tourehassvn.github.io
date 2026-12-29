@@ -1,0 +1,414 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Experimental investigation of a thermal plume using Schlieren visualisation, image processing and theoretical scaling analysis.">
+
+    <title>Thermal Plume Schlieren Study | Al Hassan Touré</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="site-header">
+
+    <a class="brand" href="index.html">AT<span>.</span></a>
+
+    <nav aria-label="Main navigation">
+        <a href="index.html#about">About</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#education">Education</a>
+        <a href="index.html#contact">Contact</a>
+    </nav>
+
+</header>
+
+
+<main class="project-page">
+
+    <!-- PROJECT NAVIGATION -->
+
+    <div class="project-page-top">
+
+        <a class="back-link" href="index.html#projects">
+            ← Back to selected work
+        </a>
+
+        <span class="page-number">
+            RESEARCH PROJECT / 01
+        </span>
+
+    </div>
+
+
+    <!-- PROJECT HERO -->
+
+    <section class="project-hero">
+
+        <div class="eyebrow">
+            RESEARCH PROJECT · EXPERIMENTAL FLUID MECHANICS · 2025
+        </div>
+
+        <h1 class="project-page-title">
+            Experimental investigation of a
+            <span>thermal plume</span>
+        </h1>
+
+        <p class="project-lead">
+            Using Schlieren visualisation and image processing to investigate
+            the transverse spreading of a buoyancy-driven thermal plume.
+        </p>
+
+        <div class="project-facts">
+
+            <div>
+                <span>FIELD</span>
+                <strong>Thermal fluid mechanics</strong>
+            </div>
+
+            <div>
+                <span>METHODS</span>
+                <strong>Schlieren · ImageJ · Python</strong>
+            </div>
+
+            <div>
+                <span>INSTITUTION</span>
+                <strong>Sorbonne Université</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- 01 / PHYSICAL PHENOMENON -->
+
+    <section class="detail-section">
+
+        <div class="section-label">
+            01 / THE PHYSICAL PHENOMENON
+        </div>
+
+        <h2>Making an invisible flow visible</h2>
+
+        <p>
+            Heating a fluid creates spatial variations in temperature and
+            density, which in turn produce variations in refractive index.
+            The Schlieren method converts the resulting light-ray deflections
+            into intensity variations, making otherwise invisible flow
+            structures observable.
+        </p>
+
+        <figure class="actual-figure">
+
+            <img
+                src="assets/images/schlieren-plume.JPG"
+                alt="Thermal plume visualised using the Schlieren method"
+                loading="lazy"
+            >
+
+            <figcaption>
+                Final experimental visualisation of the thermal plume.
+            </figcaption>
+
+        </figure>
+
+    </section>
+
+
+    <!-- 02 / EXPERIMENTAL SETUP -->
+
+    <section class="detail-section">
+
+        <div class="section-label">
+            02 / EXPERIMENTAL SETUP
+        </div>
+
+        <h2>Building and improving the experiment</h2>
+
+        <p>
+            The optical arrangement used a light source, converging lenses,
+            parabolic mirrors, an optical knife edge, an aquarium containing
+            the heated source, and a camera.
+        </p>
+
+        <p>
+            Several support designs were considered and tested to hold the
+            heat source while keeping the plume unobstructed in the camera's
+            field of view. The support was modelled in CATIA V5 and
+            manufactured using the laboratory's laser cutter.
+        </p>
+
+        <figure class="actual-figure">
+
+            <img
+                src="assets/images/schlieren-setup.jpg"
+                alt="Experimental Schlieren optical setup"
+                loading="lazy"
+            >
+
+            <figcaption>
+                Experimental arrangement used to visualise the thermal plume.
+            </figcaption>
+
+        </figure>
+
+    </section>
+
+
+    <!-- 03 / IMAGE PROCESSING -->
+
+    <section class="detail-section">
+
+        <div class="section-label">
+            03 / IMAGE PROCESSING
+        </div>
+
+        <h2>From an image to quantitative profiles</h2>
+
+        <p>
+            At several vertical positions along the plume, a horizontal line
+            was selected in ImageJ and the grayscale intensity was extracted
+            as a function of the horizontal pixel coordinate.
+        </p>
+
+        <figure class="actual-figure">
+
+            <img
+                src="assets/images/schlieren-raw-profile.png"
+                alt="Raw grayscale profile extracted with ImageJ"
+                loading="lazy"
+            >
+
+            <figcaption>
+                Uncorrected grayscale intensity profile extracted from the
+                Schlieren image using ImageJ.
+            </figcaption>
+
+        </figure>
+
+        <p>
+            The raw intensity profile provides the starting point for the
+            quantitative analysis. It is not used directly to determine
+            the plume width.
+        </p>
+
+    </section>
+
+
+    <!-- 04 / DATA PROCESSING -->
+
+    <section class="detail-section">
+
+        <div class="section-label">
+            04 / DATA PROCESSING
+        </div>
+
+        <h2>Extracting the plume width</h2>
+
+        <p>
+            The raw profile was processed in Python. First, a straight
+            baseline joining the two ends of the selected profile was
+            subtracted to reduce the effect of the background intensity
+            gradient.
+        </p>
+
+        <p>
+            The corrected signal was then integrated cumulatively using the
+            trapezoidal rule. The width was estimated from the cumulative
+            curve by locating its minimum and determining the half-trough
+            level. Linear interpolation provided the two horizontal
+            positions defining the width.
+        </p>
+
+        <figure class="actual-figure">
+
+            <img
+                src="assets/images/schlieren-analysis.webp"
+                alt="Three graphs showing the processing of the grayscale profile"
+                loading="lazy"
+            >
+
+            <figcaption>
+                Processing workflow: baseline subtraction, corrected profile
+                and cumulative integral used to determine the width at
+                half-trough.
+            </figcaption>
+
+        </figure>
+
+    </section>
+
+
+    <!-- 05 / RESULTS -->
+
+    <section class="detail-section">
+
+        <div class="section-label">
+            05 / RESULTS
+        </div>
+
+        <h2>Measuring the plume spreading</h2>
+
+        <p>
+            The width was extracted at multiple vertical positions.
+            The resulting measurements show an overall increase in plume
+            width with height, consistent with transverse spreading.
+        </p>
+
+        <figure class="actual-figure">
+
+            <img
+                src="assets/images/schlieren-width-height.png"
+                alt="Plume width at half-trough as a function of height"
+                loading="lazy"
+            >
+
+            <figcaption>
+                Evolution of the measured plume width with vertical position.
+            </figcaption>
+
+        </figure>
+
+    </section>
+
+
+    <!-- 06 / THEORETICAL COMPARISON -->
+
+    <section class="detail-section">
+
+        <div class="section-label">
+            06 / THEORETICAL COMPARISON
+        </div>
+
+        <h2>Testing the expected scaling law</h2>
+
+        <p>
+            The theoretical analysis predicts a plume-width scaling
+            of the form:
+        </p>
+
+        <div class="equation">
+            δ(x) ∝ (x + x₀)<sup>2/5</sup>
+        </div>
+
+        <p>
+            The experimental measurements were compared with a fitted
+            curve of the form A(x + x₀)<sup>2/5</sup>. The report found
+            an overall agreement with this scaling and estimated a
+            virtual origin approximately 14.10 mm below the top of
+            the heated rod.
+        </p>
+
+        <figure class="actual-figure">
+
+            <img
+                src="assets/images/schlieren-theory-fit.png"
+                alt="Experimental measurements and theoretical power-law fit"
+                loading="lazy"
+            >
+
+            <figcaption>
+                Comparison between experimental measurements and the
+                theoretical scaling law.
+            </figcaption>
+
+        </figure>
+
+        <p>
+            The agreement supports the expected scaling over the measured
+            range. It does not constitute a complete validation of the
+            full plume model, given the experimental limitations.
+        </p>
+
+    </section>
+
+
+    <!-- 07 / SKILLS AND CONTRIBUTIONS -->
+
+    <section class="detail-section takeaways">
+
+        <div class="section-label">
+            07 / WHAT I WORKED ON
+        </div>
+
+        <h2>Methods and skills developed</h2>
+
+        <div class="skill-grid">
+
+            <div>
+                <strong>Experimental work</strong>
+
+                <p>
+                    Schlieren optical setup, experimental trials and
+                    iterative improvement of the source support.
+                </p>
+            </div>
+
+            <div>
+                <strong>Design &amp; fabrication</strong>
+
+                <p>
+                    CATIA V5 modelling and laser-cut support fabrication.
+                </p>
+            </div>
+
+            <div>
+                <strong>Image analysis</strong>
+
+                <p>
+                    ImageJ grayscale extraction and Python processing
+                    of experimental profiles.
+                </p>
+            </div>
+
+            <div>
+                <strong>Physical modelling</strong>
+
+                <p>
+                    Scaling analysis and comparison between experimental
+                    measurements and a theoretical power law.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROJECT END -->
+
+    <div class="project-end">
+
+        <a class="text-link" href="index.html#projects">
+            ← Back to selected work
+        </a>
+
+        <span class="page-number">
+            END OF PROJECT
+        </span>
+
+    </div>
+
+</main>
+
+
+<footer class="site-footer">
+
+    <span>© 2026 Al Hassan Touré</span>
+
+    <span>Experimental fluid mechanics</span>
+
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
+
